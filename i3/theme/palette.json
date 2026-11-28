@@ -1,0 +1,79 @@
+{
+  "image": "/home/dwn/.config/wallpapers/wallhaven-345jjemw.jpg",
+  "mode": "dark",
+  "colours": {
+    "bg": "#121a21",
+    "bg_alt": "#1a242d",
+    "bg_hi": "#25313c",
+    "fg": "#e3e6e8",
+    "fg_dim": "#969ea6",
+    "accent": "#5c95eb",
+    "accent_alt": "#d8aa5a",
+    "on_accent": "#10141c",
+    "selection": "#2c4053",
+    "good": "#5ede9e",
+    "warning": "#e4d86c",
+    "urgent": "#d75b6b",
+    "on_urgent": "#10141c"
+  },
+  "ansi": {
+    "red": "#de5e73",
+    "bright_red": "#ea8596",
+    "green": "#5ede9e",
+    "bright_green": "#85eab8",
+    "yellow": "#e2c96f",
+    "bright_yellow": "#eddb96",
+    "blue": "#5e9fde",
+    "bright_blue": "#85b8ea",
+    "magenta": "#cd5ede",
+    "bright_magenta": "#dd85ea",
+    "cyan": "#6fa9e2",
+    "bright_cyan": "#96c2ed",
+    "black": "#1a242d",
+    "bright_black": "#25313c",
+    "white": "#969ea6",
+    "bright_white": "#e3e6e8"
+  },
+  "extracted": [
+    {
+      "hex": "#081221",
+      "weight": 0.2265
+    },
+    {
+      "hex": "#142536",
+      "weight": 0.1862
+    },
+    {
+      "hex": "#2a3643",
+      "weight": 0.1576
+    },
+    {
+      "hex": "#434b51",
+      "weight": 0.0994
+    },
+    {
+      "hex": "#838d89",
+      "weight": 0.0822
+    },
+    {
+      "hex": "#5f6463",
+      "weight": 0.0689
+    },
+    {
+      "hex": "#867a64",
+      "weight": 0.0592
+    },
+    {
+      "hex": "#b09d79",
+      "weight": 0.0587
+    },
+    {
+      "hex": "#66594b",
+      "weight": 0.0307
+    },
+    {
+      "hex": "#d8bc8c",
+      "weight": 0.0306
+    }
+  ]
+}

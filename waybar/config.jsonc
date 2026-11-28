@@ -1,0 +1,176 @@
+// Bottom bar: same module order and colours as the i3 bar.
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 34,
+    "width": 1900,
+    "margin-bottom": 10,
+    "spacing": 0,
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "hyprland/submap"
+    ],
+    "modules-right": [
+        "bluetooth",
+        "custom/sep",
+        "pulseaudio",
+        "custom/sep",
+        "battery",
+        "custom/sep",
+        "cpu",
+        "custom/sep",
+        "memory",
+        "custom/sep",
+        "disk",
+        "custom/sep",
+        "custom/ping",
+        "custom/sep",
+        "network",
+        "custom/sep",
+        "custom/netrate",
+        "custom/sep",
+        "clock"
+    ],
+    "custom/sep": {
+        "exec": "printf '%s' '|'",
+        "interval": "once",
+        "format": "{}",
+        "tooltip": false
+    },
+    "hyprland/workspaces": {
+        "format": "{name}: {windows}\u00a0\u00a0",
+        "format-window-separator": " ",
+        "window-rewrite-default": "\uf2d0",
+        "window-rewrite": {
+            "firefox|librewolf|waterfox|zen": "\uf269",
+            "chrome|chromium|brave|vivaldi|microsoft-edge|edge": "\uf268",
+            "alacritty|kitty|wezterm|foot|termite|urxvt|xterm|st-": "\uf120",
+            "code|vscodium|codium": "\uf121",
+            "nemo|nautilus|thunar|dolphin|pcmanfm|spacefm": "\uf07b",
+            "gimp|krita|inkscape|pinta": "\uf1fc",
+            "vlc|mpv|mplayer|totem|celluloid|haruna": "\uf03d",
+            "spotify|audacious|rhythmbox|clementine|cmus|mpd": "\uf001",
+            "telegram|signal|discord|slack|element|whatsapp": "\uf075",
+            "thunderbird|evolution|geary|mail": "\uf0e0",
+            "steam|heroic|lutris": "\uf1b6",
+            "zathura|evince|okular|pdf": "\uf1c1",
+            "libreoffice|soffice|onlyoffice": "\uf15b",
+            "gparted|gnome-disks|partitionmanager": "\uf0a0",
+            "pavucontrol|alsamixer|pulseaudio": "\uf028",
+            "settings|gnome-control-center|xfce4-settings": "\uf013",
+            "eog|feh|gthumb|imv|viewer|image": "\uf03e",
+            "qbittorrent|transmission|deluge": "\uf0ed",
+            "file-roller|ark|xarchiver": "\uf1c6",
+            "qutebrowser|falkon|epiphany": "\uf0ac",
+            "keepassxc|keepass": "\uf023",
+            "virt-manager|virt-viewer": "\uf233",
+            "scrcpy": "\uf10b",
+            "gedit|kate|mousepad|geany|sublime|text editor|file": "\uf15b"
+        },
+        "tooltip": true,
+        "sort-by": "number",
+        "unique-icons": true
+    },
+    "hyprland/submap": {
+        "format": " {} ",
+        "tooltip": false,
+        "always-on": false
+    },
+    "bluetooth": {
+        "format": "{icon} {status}",
+        "format-disabled": "{icon} off",
+        "format-off": "{icon} off",
+        "format-on": "{icon} on",
+        "format-connected": "{icon} {device_alias}",
+        "format-no-controller": "{icon} off",
+        "format-icons": {
+            "disabled": "\udb80\udcb2",
+            "off": "\udb80\udcb2",
+            "on": "\udb80\udcaf",
+            "connected": "\udb80\udcb1"
+        },
+        "tooltip-format": "Bluetooth: {status}",
+        "on-click": "blueman-manager",
+        "interval": 5
+    },
+    "pulseaudio": {
+        "format": "\uf026 {volume}%",
+        "format-muted": "\ueee8 {volume}%",
+        "tooltip-format": "{desc}",
+        "on-click": "pavucontrol",
+        "scroll-step": 5
+    },
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf240 + {capacity}%",
+        "format-plugged": "\uf240 + {capacity}%",
+        "format-full": "\uf240 + {capacity}%",
+        "format-icons": [
+            "\uf244",
+            "\uf243",
+            "\uf242",
+            "\uf241",
+            "\uf240"
+        ],
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "interval": 10,
+        "tooltip-format": "{timeTo} ({capacity}%)"
+    },
+    "cpu": {
+        "format": "\uf4bc {avg_frequency}GHz {usage}%",
+        "interval": 2,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        },
+        "tooltip-format": "CPU: {usage}%  load: {load1:.2f} {load5:.2f} {load15:.2f}"
+    },
+    "memory": {
+        "format": "{used:.2f}GiB",
+        "interval": 3,
+        "tooltip-format": "{used:.2f} / {total:.2f} GiB ({percentage}%)"
+    },
+    "disk": {
+        "format": "\udb80\udeca {percentage_used}%",
+        "paths": ["/"],
+        "interval": 30,
+        "states": {
+            "warning": 75,
+            "critical": 90
+        }
+    },
+    "custom/ping": {
+        "exec": "~/.config/waybar/scripts/ping.sh",
+        "interval": 5,
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true
+    },
+    "network": {
+        "format-wifi": "\uf1eb {essid}  {ipaddr}",
+        "format-ethernet": "\uf0ac {ipaddr}",
+        "format-linked": "\uf1eb {ifname}",
+        "format-disconnected": "\uf1eb down",
+        "format-disabled": "\uf1eb down",
+        "interval": 5,
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr} ({signalStrength}%)"
+    },
+    "custom/netrate": {
+        "exec": "~/.config/waybar/scripts/netrate.sh",
+        "interval": 2,
+        "return-type": "json",
+        "format": "{}",
+        "escape": false,
+        "tooltip": true
+    },
+    "clock": {
+        "format": "\uf017 {:%a %d-%m-%Y %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "interval": 1
+    }
+}

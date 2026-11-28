@@ -1,0 +1,92 @@
+{
+  "icons": [
+    "awesome-fonts"
+  ],
+  "defaults": {
+    "fg": "#e3e6e8",
+    "bg": "#121a21",
+    "padding": "  ",
+    "separator": "",
+    "separator-block-width": 0,
+    "default-separators": false
+  },
+  "warning": {
+    "fg": "#121a21",
+    "bg": "#e4d86c"
+  },
+  "critical": {
+    "fg": "#10141c",
+    "bg": "#d75b6b"
+  },
+  "pipe": {
+    "fg": "#e3e6e8",
+    "padding": ""
+  },
+  "btstatus": {
+    "fg": "#e3e6e8",
+    "off": {
+      "fg": "#969ea6"
+    },
+    "on": {
+      "fg": "#5c95eb"
+    },
+    "connected": {
+      "fg": "#5ede9e"
+    }
+  },
+  "volstatus": {
+    "fg": "#e3e6e8",
+    "bg": "#121a21",
+    "muted": {
+      "fg": "#10141c",
+      "bg": "#d75b6b"
+    }
+  },
+  "batstat": {
+    "fg": "#e3e6e8",
+    "charging": {
+      "fg": "#5ede9e"
+    }
+  },
+  "cpustat": {
+    "fg": "#5c95eb",
+    "padding": "",
+    "prefix": "  \uf4bc ",
+    "suffix": "  "
+  },
+  "memory": {
+    "fg": "#e3e6e8",
+    "prefix": ""
+  },
+  "disk": {
+    "fg": "#e3e6e8",
+    "padding": "",
+    "prefix": "  \udb80\udeca ",
+    "suffix": "  "
+  },
+  "pingstat": {
+    "fg": "#e3e6e8"
+  },
+  "wifistat": {
+    "fg": "#5c95eb",
+    "down": {
+      "fg": "#969ea6"
+    }
+  },
+  "netrate": {
+    "padding": "",
+    "rx": {
+      "fg": "#5ede9e",
+      "prefix": "  \uf063 "
+    },
+    "tx": {
+      "fg": "#d8aa5a",
+      "prefix": "  \uf062 ",
+      "suffix": "  "
+    }
+  },
+  "date": {
+    "fg": "#d8aa5a",
+    "prefix": "\uf017"
+  }
+}

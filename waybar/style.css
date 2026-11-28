@@ -1,0 +1,154 @@
+/* Bottom bar theme. Palette values live in colors.css (regenerated from the
+   wallpaper); the font mirrors the i3 bar. */
+
+@import url("colors.css");
+
+* {
+    font-family: "DejaVu Sans Mono";
+    font-size: 12pt;
+    font-weight: normal;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.84);
+    border: 1px solid alpha(@accent, 0.5);
+    border-radius: 0;
+    color: @fg;
+}
+
+/* ---------------------------------------------------------- workspaces */
+#workspaces {
+    padding-left: 6px;
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    margin: 0;
+    color: @fg_dim;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.empty {
+    color: @fg_dim;
+}
+
+#workspaces button.visible {
+    color: @accent_alt;
+}
+
+#workspaces button.active {
+    background: transparent;
+    color: @accent_bright;
+}
+
+#workspaces button.urgent {
+    color: @urgent;
+}
+
+/* -------------------------------------------------------------- submap */
+#submap {
+    padding: 0 6px;
+    background: @accent;
+    color: @on_accent;
+}
+
+/* ------------------------------------------------------- bumblebee pipes */
+#custom-sep {
+    color: @fg;
+    padding: 0;
+    margin: 0 2px;
+}
+
+/* ------------------------------------------------------------- modules */
+#bluetooth,
+#pulseaudio,
+#battery,
+#cpu,
+#memory,
+#disk,
+#custom-ping,
+#network,
+#custom-netrate,
+#clock {
+    padding: 0 12px;
+}
+
+#cpu {
+    color: @accent;
+}
+
+#network {
+    color: @accent;
+}
+
+#network.disconnected,
+#network.disabled {
+    color: @fg_dim;
+}
+
+#clock {
+    color: @accent_alt_bright;
+}
+
+#custom-netrate {
+    color: @fg;
+}
+
+#battery.charging {
+    color: @good;
+}
+
+#battery.plugged {
+    color: @good;
+}
+
+#battery.warning {
+    color: @warning;
+}
+
+#battery.critical {
+    color: @urgent;
+}
+
+#pulseaudio.muted {
+    color: @on_urgent;
+    background: @urgent;
+}
+
+#bluetooth.off,
+#bluetooth.disabled,
+#bluetooth.no-controller {
+    color: @fg_dim;
+}
+
+#bluetooth.connected {
+    color: @good;
+}
+
+#bluetooth.on {
+    color: @accent;
+}
+
+#custom-ping.warning {
+    color: @warning;
+}
+
+#custom-ping.critical {
+    color: @urgent;
+}
+
+/* ------------------------------------------------------------- tooltip */
+tooltip {
+    background: @bg;
+    border: 1px solid @accent;
+}
+
+tooltip label {
+    color: @fg;
+}
