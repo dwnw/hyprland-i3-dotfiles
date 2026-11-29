@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
-"""Graphical wallpaper chooser for the wallpaper-adaptive i3 setup.
+"""Graphical wallpaper chooser backed by matugen.
 
-The app scans the same folders as wallpaper.sh, shows thumbnails, and calls
-wallpaper.sh with the selected image and brightness mode.  It is deliberately
-a thin UI: wallpaper.sh remains responsible for setting feh, generating the
-palette, and restarting i3.
+Clicking a thumbnail previews the wallpaper (hyprpaper on Hyprland, feh on
+i3); "Apply Theme" sets it and regenerates every themed file.
 """
 
 from __future__ import annotations
 
 import os
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -28,26 +25,27 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango  # noqa: E4
 APP_ID = "org.dwn.Wallpaper"
 HOME = Path.home()
 SCRIPT_DIR = Path(__file__).resolve().parent
-WALLPAPER_SH = SCRIPT_DIR / "wallpaper.sh"
-THEME_ENV = HOME / ".config/i3/theme/colors.env"
-MODE_FILE = HOME / ".config/i3/theme/mode"
-STATE_FILE = HOME / ".cache/wallpaper-theme/current"
-WALLPAPER_DIR_FILE = HOME / ".config/i3/theme/wallpaper-dir"
-FEHBG = HOME / ".fehbg"
+CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
+APPLY_SH = CONFIG_DIR / "hypr" / "scripts" / "apply-theme.sh"
+CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", HOME / ".cache")) / "wallpaper-theme"
+THEME_ENV = CONFIG_DIR / "i3" / "theme" / "colors.env"
+MODE_FILE = CACHE_DIR / "mode"
+STATE_FILE = CACHE_DIR / "current"
+DISPLAY_FILE = CACHE_DIR / "displayed"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 THUMB_WIDTH = 300
 THUMB_HEIGHT = 169
 
 DEFAULT_COLORS = {
-    "BG": "#15181e",
-    "BG_ALT": "#1e2229",
-    "BG_HI": "#2a2e37",
-    "FG": "#e5e5e6",
-    "FG_DIM": "#9c9da1",
-    "ACCENT": "#7e97c8",
-    "ACCENT_ALT": "#9078ba",
-    "ON_ACCENT": "#10141c",
-    "SELECTION": "#343c4b",
+    "BG": "#151218",
+    "BG_ALT": "#211e24",
+    "BG_HI": "#2c292f",
+    "FG": "#e7e0e8",
+    "FG_DIM": "#ccc4cf",
+    "ACCENT": "#d7bafb",
+    "ACCENT_ALT": "#f2b7c1",
+    "ON_ACCENT": "#3c255a",
+    "SELECTION": "#533b72",
 }
 
 CSS = Template("""
@@ -199,7 +197,6 @@ def load_colors() -> dict[str, str]:
 
 
 def texture_for_pixbuf(pixbuf: GdkPixbuf.Pixbuf) -> Gdk.Texture:
-    """Convert a scaled GdkPixbuf without the deprecated GdkPixbuf API."""
     channels = pixbuf.get_n_channels()
     memory_format = (
         Gdk.MemoryFormat.R8G8B8A8
@@ -227,39 +224,26 @@ def read_mode() -> str:
 
 
 def read_state_wallpaper() -> Path | None:
-    try:
-        candidate = STATE_FILE.read_text(encoding="utf-8").strip()
-        if candidate:
-            path = Path(candidate)
-            if path.is_file():
-                return path.resolve()
-    except OSError:
-        pass
-    return None
-
-
-def read_fehbg_wallpaper() -> Path | None:
-    try:
-        match = re.search(
-            r"""['"]([^'"]+\.(?:png|jpe?g|webp|bmp))['"]""",
-            FEHBG.read_text(encoding="utf-8", errors="replace"),
-            re.I,
-        )
-        if match and Path(match.group(1)).is_file():
-            return Path(match.group(1)).resolve()
-    except OSError:
-        pass
+    for source in (STATE_FILE, HOME / ".config/wallpapers/current"):
+        try:
+            candidate = source.read_text(encoding="utf-8").strip()
+            if candidate:
+                path = Path(candidate)
+                if path.is_file():
+                    return path.resolve()
+        except OSError:
+            pass
     return None
 
 
 def read_displayed_wallpaper() -> Path | None:
-    """The wallpaper currently painted by feh, not necessarily the themed one."""
-    return read_fehbg_wallpaper() or read_state_wallpaper()
-
-
-def read_themed_wallpaper() -> Path | None:
-    """The wallpaper whose palette is currently in the generated theme files."""
-    return read_state_wallpaper() or read_fehbg_wallpaper()
+    try:
+        candidate = DISPLAY_FILE.read_text(encoding="utf-8").strip()
+        if candidate and Path(candidate).is_file():
+            return Path(candidate).resolve()
+    except OSError:
+        pass
+    return read_state_wallpaper()
 
 
 def pretty_path(path: Path) -> str:
@@ -270,34 +254,12 @@ def pretty_path(path: Path) -> str:
 
 
 def wallpaper_dirs() -> list[Path]:
-    candidates: list[Path] = []
-
-    env_dir = os.environ.get("WALLPAPER_DIR")
-    if env_dir:
-        candidates.append(Path(env_dir).expanduser())
-
+    folder = HOME / ".config/wallpapers"
     try:
-        first_line = WALLPAPER_DIR_FILE.read_text(encoding="utf-8").splitlines()[0]
-        if first_line.strip():
-            candidates.append(Path(first_line.strip()).expanduser())
-    except (OSError, IndexError):
-        pass
-
-    candidates.extend(
-        [HOME / ".config/wallpapers", HOME / "Pictures", HOME / "Downloads"]
-    )
-
-    result: list[Path] = []
-    seen: set[Path] = set()
-    for folder in candidates:
-        try:
-            folder = folder.resolve()
-        except OSError:
-            continue
-        if folder.is_dir() and folder not in seen:
-            seen.add(folder)
-            result.append(folder)
-    return result
+        folder = folder.resolve()
+    except OSError:
+        return []
+    return [folder] if folder.is_dir() else []
 
 
 def scan_wallpapers() -> list[Path]:
@@ -317,6 +279,36 @@ def scan_wallpapers() -> list[Path]:
     return sorted(paths, key=lambda p: p.name.lower())
 
 
+def is_wayland() -> bool:
+    return bool(os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"))
+
+
+def monitors() -> list[str]:
+    try:
+        raw = subprocess.run(
+            ["hyprctl", "-j", "monitors"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=10,
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+
+    names: list[str] = []
+    try:
+        import json
+
+        for monitor in json.loads(raw):
+            name = monitor.get("name")
+            if name:
+                names.append(name)
+    except (ValueError, TypeError):
+        pass
+    return names
+
+
 class WallpaperWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application) -> None:
         super().__init__(application=app, title="Wallpaper")
@@ -324,7 +316,7 @@ class WallpaperWindow(Adw.ApplicationWindow):
         self.set_size_request(720, 480)
 
         self.current_path = read_displayed_wallpaper()
-        self.themed_path = read_themed_wallpaper()
+        self.themed_path = read_state_wallpaper()
         default_dir = HOME / ".config/wallpapers"
         if not default_dir.is_dir():
             default_dir = next(
@@ -507,7 +499,7 @@ class WallpaperWindow(Adw.ApplicationWindow):
 
         self.apply_button = Gtk.Button(label="Apply Theme")
         self.apply_button.set_tooltip_text(
-            "Generate the palette from the selected wallpaper and restart i3"
+            "Set the selected wallpaper and regenerate the palette with matugen"
         )
         self.apply_button.add_css_class("apply-button")
         self.apply_button.set_sensitive(False)
@@ -634,17 +626,9 @@ class WallpaperWindow(Adw.ApplicationWindow):
         if self.current_dir is None:
             self.location_label.set_text("All wallpapers")
             self.location_label.set_tooltip_text("All configured wallpaper folders")
-            self.up_button.set_tooltip_text("Up one level")
         else:
             self.location_label.set_text(pretty_path(self.current_dir))
             self.location_label.set_tooltip_text(str(self.current_dir))
-            at_root = (
-                self.browse_root is not None
-                and self.current_dir == self.browse_root
-            )
-            self.up_button.set_tooltip_text(
-                "Already at the wallpaper folder" if at_root else "Up one level"
-            )
         can_go_up = (
             self.current_dir is not None
             and self.browse_root is not None
@@ -820,7 +804,6 @@ class WallpaperWindow(Adw.ApplicationWindow):
         self._apply_color_scheme()
 
     def _set_wallpaper(self, path: Path) -> None:
-        """Change the displayed wallpaper only; do not regenerate the theme."""
         if self.proc is not None:
             self.status_label.set_text("Wait for the theme to finish applying")
             return
@@ -831,42 +814,53 @@ class WallpaperWindow(Adw.ApplicationWindow):
             self.status_label.set_text(f"{path.name} is already the wallpaper")
             return
 
-        argv = ["feh", "--bg-fill", str(path)]
-        if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE") or os.environ.get("WAYLAND_DISPLAY"):
-            # Preview on Hyprland through hyprpaper; no theme regeneration here.
-            argv = ["hyprctl", "hyprpaper", "wallpaper", f",{path}"]
+        if is_wayland():
+            names = monitors()
+            if not names:
+                self.status_label.set_text("No Hyprland monitor found")
+                self._toast("Could not set wallpaper")
+                return
 
-        try:
-            subprocess.run(
-                argv,
-                check=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                timeout=15,
-            )
-        except FileNotFoundError:
-            self.status_label.set_text("wallpaper tool is not installed")
-            self._toast("Could not set wallpaper: missing tool")
-            return
-        except subprocess.TimeoutExpired:
-            self.status_label.set_text("wallpaper tool timed out")
-            self._toast("Could not set wallpaper")
-            return
-        except subprocess.CalledProcessError as exc:
-            message = (exc.stderr or exc.stdout or "command failed").strip()
-            if message:
-                message = message.splitlines()[-1]
-            self.status_label.set_text(message)
-            self._toast("Could not set wallpaper")
-            return
+            for name in names:
+                try:
+                    subprocess.run(
+                        ["hyprctl", "hyprpaper", "wallpaper", f"{name},{path}"],
+                        check=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        text=True,
+                        timeout=15,
+                    )
+                except (OSError, subprocess.SubprocessError) as exc:
+                    message = getattr(exc, "stderr", "") or str(exc)
+                    self.status_label.set_text(message.splitlines()[-1] if message else "command failed")
+                    self._toast("Could not set wallpaper")
+                    return
+        else:
+            try:
+                subprocess.run(
+                    ["feh", "--bg-fill", str(path)],
+                    check=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    timeout=15,
+                )
+            except (OSError, subprocess.SubprocessError) as exc:
+                message = getattr(exc, "stderr", "") or str(exc)
+                self.status_label.set_text(message.splitlines()[-1] if message else "command failed")
+                self._toast("Could not set wallpaper")
+                return
 
         self.current_path = path
         self.selected_path = path
+        try:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            DISPLAY_FILE.write_text(f"{path}\n", encoding="utf-8")
+        except OSError:
+            pass
         self._refresh_badges()
-        self.status_label.set_text(
-            f"Wallpaper set: {path.name} (theme unchanged)"
-        )
+        self.status_label.set_text(f"Wallpaper set: {path.name} (theme unchanged)")
 
     def _on_selection_changed(self, flow: Gtk.FlowBox) -> None:
         selected = flow.get_selected_children()
@@ -920,11 +914,13 @@ class WallpaperWindow(Adw.ApplicationWindow):
 
         self.pending_theme_path = self.selected_path
         mode = ("dark", "light", "auto")[self.mode_dropdown.get_selected()]
-        argv = [
-            str(WALLPAPER_SH),
-            f"--{mode}",
-            str(self.pending_theme_path),
-        ]
+        try:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            MODE_FILE.write_text(f"{mode}\n", encoding="utf-8")
+        except OSError:
+            pass
+
+        argv = [str(APPLY_SH), f"--{mode}", str(self.pending_theme_path)]
         try:
             self.proc = subprocess.Popen(
                 argv,
@@ -934,11 +930,11 @@ class WallpaperWindow(Adw.ApplicationWindow):
             )
         except OSError as exc:
             self.pending_theme_path = None
-            self._toast(f"Could not run wallpaper.sh: {exc}")
-            self.status_label.set_text("Could not run wallpaper.sh")
+            self._toast(f"Could not run apply-theme.sh: {exc}")
+            self.status_label.set_text("Could not run apply-theme.sh")
             return
 
-        self.status_label.set_text("Applying theme…")
+        self.status_label.set_text("Applying wallpaper and generating palette…")
         self._set_busy(True)
         GLib.timeout_add(200, self._poll_theme)
 
@@ -960,7 +956,7 @@ class WallpaperWindow(Adw.ApplicationWindow):
             self.status_label.set_text(f"Theme applied: {applied_path.name}")
             self._toast("Theme applied")
         elif returncode != 0:
-            message = (stderr or stdout or "wallpaper.sh failed").strip()
+            message = (stderr or stdout or "apply-theme.sh failed").strip()
             if message:
                 message = message.splitlines()[-1]
             self.status_label.set_text(message)
@@ -984,12 +980,7 @@ class WallpaperWindow(Adw.ApplicationWindow):
 
         image_filter = Gtk.FileFilter()
         image_filter.set_name("Image files")
-        for mime in (
-            "image/png",
-            "image/jpeg",
-            "image/webp",
-            "image/bmp",
-        ):
+        for mime in ("image/png", "image/jpeg", "image/webp", "image/bmp"):
             image_filter.add_mime_type(mime)
         for ext in sorted(IMAGE_EXTS):
             image_filter.add_pattern(f"*{ext}")

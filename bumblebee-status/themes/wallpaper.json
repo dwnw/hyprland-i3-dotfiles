@@ -3,90 +3,90 @@
     "awesome-fonts"
   ],
   "defaults": {
-    "fg": "#e3e6e8",
-    "bg": "#121a21",
+    "fg": "#f0dede",
+    "bg": "#1a1111",
     "padding": "  ",
     "separator": "",
     "separator-block-width": 0,
     "default-separators": false
   },
   "warning": {
-    "fg": "#121a21",
-    "bg": "#e4d86c"
+    "fg": "#1a1111",
+    "bg": "#e6bdbc"
   },
   "critical": {
-    "fg": "#10141c",
-    "bg": "#d75b6b"
+    "fg": "#690005",
+    "bg": "#ffb4ab"
   },
   "pipe": {
-    "fg": "#e3e6e8",
+    "fg": "#f0dede",
     "padding": ""
   },
   "btstatus": {
-    "fg": "#e3e6e8",
+    "fg": "#f0dede",
     "off": {
-      "fg": "#969ea6"
+      "fg": "#d7c1c1"
     },
     "on": {
-      "fg": "#5c95eb"
+      "fg": "#ffb3b3"
     },
     "connected": {
-      "fg": "#5ede9e"
+      "fg": "#e5c18d"
     }
   },
   "volstatus": {
-    "fg": "#e3e6e8",
-    "bg": "#121a21",
+    "fg": "#f0dede",
+    "bg": "#1a1111",
     "muted": {
-      "fg": "#10141c",
-      "bg": "#d75b6b"
+      "fg": "#561d20",
+      "bg": "#ffb4ab"
     }
   },
   "batstat": {
-    "fg": "#e3e6e8",
+    "fg": "#f0dede",
     "charging": {
-      "fg": "#5ede9e"
+      "fg": "#e5c18d"
     }
   },
   "cpustat": {
-    "fg": "#5c95eb",
+    "fg": "#ffb3b3",
     "padding": "",
     "prefix": "  \uf4bc ",
     "suffix": "  "
   },
   "memory": {
-    "fg": "#e3e6e8",
+    "fg": "#f0dede",
     "prefix": ""
   },
   "disk": {
-    "fg": "#e3e6e8",
+    "fg": "#f0dede",
     "padding": "",
     "prefix": "  \udb80\udeca ",
     "suffix": "  "
   },
   "pingstat": {
-    "fg": "#e3e6e8"
+    "fg": "#f0dede"
   },
   "wifistat": {
-    "fg": "#5c95eb",
+    "fg": "#ffb3b3",
     "down": {
-      "fg": "#969ea6"
+      "fg": "#d7c1c1"
     }
   },
   "netrate": {
     "padding": "",
     "rx": {
-      "fg": "#5ede9e",
+      "fg": "#e5c18d",
       "prefix": "  \uf063 "
     },
     "tx": {
-      "fg": "#d8aa5a",
+      "fg": "#e5c18d",
       "prefix": "  \uf062 ",
       "suffix": "  "
     }
   },
   "date": {
-    "fg": "#d8aa5a",
+    "fg": "#e5c18d",
     "prefix": "\uf017"
   }
 }

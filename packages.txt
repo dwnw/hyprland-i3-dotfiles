@@ -5,9 +5,13 @@ hyprland
 hyprpaper
 hyprlock
 hyprpolkitagent
+matugen
 waybar
 rofi
-mako
+dunst
+libnotify
+playerctl
+libcanberra
 i3-wm
 i3status
 bumblebee-status
@@ -20,7 +24,6 @@ fastfetch
 dolphin
 dmenu
 feh
-ffmpeg
 grim
 slurp
 wl-clipboard
@@ -33,6 +36,8 @@ adwaita-icon-theme
 ttf-dejavu
 ttf-jetbrains-mono-nerd
 python
+zsh
+curl
 python-gobject
 python-i3ipc
 python-psutil

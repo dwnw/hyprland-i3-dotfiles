@@ -1,0 +1,82 @@
+[config]
+version_check = false
+
+[templates.hyprland]
+input_path = "/home/dwn/.config/matugen/templates/hyprland.lua"
+output_path = "/home/dwn/.config/hypr/colors.lua"
+
+[templates.hyprlock]
+input_path = "/home/dwn/.config/matugen/templates/hyprlock.conf"
+output_path = "/home/dwn/.config/hypr/hyprlock/colors.conf"
+
+[templates.waybar]
+input_path = "/home/dwn/.config/matugen/templates/waybar.css"
+output_path = "/home/dwn/.config/waybar/colors.css"
+
+[templates.rofi_colors]
+input_path = "/home/dwn/.config/matugen/templates/rofi-colors.rasi"
+output_path = "/home/dwn/.config/rofi/colors.rasi"
+
+[templates.rofi_wallpaper]
+input_path = "/home/dwn/.config/matugen/templates/rofi-wallpaper.rasi"
+output_path = "/home/dwn/.config/rofi/wallpaper.rasi"
+
+[templates.btop]
+input_path = "/home/dwn/.config/matugen/templates/btop.theme"
+output_path = "/home/dwn/.config/btop/themes/wallpaper.theme"
+
+[templates.kitty]
+input_path = "/home/dwn/.config/matugen/templates/kitty.conf"
+output_path = "/home/dwn/.config/kitty/theme.conf"
+
+[templates.alacritty]
+input_path = "/home/dwn/.config/matugen/templates/alacritty.toml"
+output_path = "/home/dwn/.config/alacritty/theme.toml"
+
+[templates.nvim]
+input_path = "/home/dwn/.config/matugen/templates/nvim-theme.lua"
+output_path = "/home/dwn/.config/nvim/lua/core/theme.lua"
+
+[templates.bumblebee]
+input_path = "/home/dwn/.config/matugen/templates/bumblebee.json"
+output_path = "/home/dwn/.config/bumblebee-status/themes/wallpaper.json"
+
+[templates.dunst]
+input_path = "/home/dwn/.config/matugen/templates/dunst.conf"
+output_path = "/home/dwn/.config/dunst/dunstrc.d/99-colors.conf"
+
+[templates.gtk3]
+input_path = "/home/dwn/.config/matugen/templates/gtk-colors.css"
+output_path = "/home/dwn/.config/gtk-3.0/colors.css"
+
+[templates.gtk4]
+input_path = "/home/dwn/.config/matugen/templates/gtk-colors.css"
+output_path = "/home/dwn/.config/gtk-4.0/colors.css"
+
+[templates.qt6ct]
+input_path = "/home/dwn/.config/matugen/templates/qt6ct-colors.conf"
+output_path = "/home/dwn/.config/qt6ct/colors/wallpaper.conf"
+
+[templates.zsh]
+input_path = "/home/dwn/.config/matugen/templates/zsh-colors.zsh"
+output_path = "/home/dwn/.cache/wallpaper-theme/zsh-colors.zsh"
+
+[templates.picker]
+input_path = "/home/dwn/.config/matugen/templates/colors.env"
+output_path = "/home/dwn/.cache/wallpaper-theme/colors.env"
+
+[templates.i3_colors]
+input_path = "/home/dwn/.config/matugen/templates/i3-colors.conf"
+output_path = "/home/dwn/.config/i3/theme/colors.conf"
+
+[templates.i3_clients]
+input_path = "/home/dwn/.config/matugen/templates/i3-client-colors.conf"
+output_path = "/home/dwn/.config/i3/theme/client-colors.conf"
+
+[templates.shell_env]
+input_path = "/home/dwn/.config/matugen/templates/colors.env"
+output_path = "/home/dwn/.config/i3/theme/colors.env"
+
+[templates.kde]
+input_path = "/home/dwn/.config/matugen/templates/kde-colors"
+output_path = "/home/dwn/.local/share/color-schemes/WallpaperDark.colors"

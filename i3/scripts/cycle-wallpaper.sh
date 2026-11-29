@@ -6,8 +6,9 @@
 #   WALLPAPER_DIR=~/Pictures/walls ~/.config/i3/scripts/cycle-wallpaper.sh
 set -euo pipefail
 
-script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
+cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-theme"
+apply="$config_dir/hypr/scripts/apply-theme.sh"
 
 # Priority: $WALLPAPER_DIR, then ~/.config/i3/theme/wallpaper-dir,
 # then ~/.config/wallpapers.
@@ -35,17 +36,15 @@ if (( ${#files[@]} == 0 )); then
     exit 1
 fi
 
-current=$("$script_dir/theme.py" --print-displayed 2>/dev/null || true)
-current_real=$(readlink -f "$current" 2>/dev/null || true)
+current=""
+[[ -f "$cache_dir/current" ]] && current="$(cat "$cache_dir/current")"
 
-next=${files[0]}
-if [[ -n "$current_real" ]]; then
-    for i in "${!files[@]}"; do
-        if [[ "$(readlink -f "${files[$i]}")" == "$current_real" ]]; then
-            next=${files[$(((i + 1) % ${#files[@]}))]}
-            break
-        fi
-    done
-fi
+next="${files[0]}"
+for i in "${!files[@]}"; do
+    if [[ "${files[$i]}" == "$current" ]]; then
+        next="${files[$(( (i + 1) % ${#files[@]} ))]}"
+        break
+    fi
+done
 
-exec "$script_dir/wallpaper.sh" "$next"
+exec "$apply" "$next"

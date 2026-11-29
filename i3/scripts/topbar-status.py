@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
-PALETTE = CONFIG / "i3" / "theme" / "palette.json"
+COLORS_ENV = CONFIG / "i3" / "theme" / "colors.env"
 ICON_ON = "\U000F00AF"
 ICON_OFF = "\U000F00B2"
 ICON_CONNECTED = "\U000F00B1"
@@ -18,8 +18,12 @@ ICON_CONNECTED = "\U000F00B1"
 
 def theme_colors():
     try:
-        colours = json.loads(PALETTE.read_text(encoding="utf-8"))["colours"]
-        return colours["fg"], colours["fg_dim"], colours["accent"], colours["good"]
+        values = {}
+        for line in COLORS_ENV.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, value = line.split("=", 1)
+                values[key] = value.strip().strip("'\"")
+        return values["FG"], values["FG_DIM"], values["ACCENT"], values["GOOD"]
     except Exception:
         return "#e6e3e8", "#a095a7", "#a15ceb", "#5ede9e"
 

@@ -1,5 +1,3 @@
-# Generated caches (recreated by i3/scripts/theme.py)
+# Generated caches (recreated by apply-theme.sh)
 __pycache__/
 *.pyc
-hypr/wallpaper_effects/
-hypr/wallust/

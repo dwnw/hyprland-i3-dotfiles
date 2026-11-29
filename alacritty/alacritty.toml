@@ -1,5 +1,5 @@
-# Colours are generated from the current wallpaper by
-# ~/.config/i3/scripts/theme.py and live in theme.toml.
+# Colours are generated from the current wallpaper by matugen and live in
+# theme.toml.
 [general]
 import = ["~/.config/alacritty/theme.toml"]
 

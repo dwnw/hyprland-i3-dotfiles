@@ -1,5 +1,5 @@
 -- Hyprland config ported from the i3wm setup.
--- Palette comes from ~/.config/i3/scripts/theme.py (wallpaper-adaptive).
+-- Palette comes from matugen (~/.config/matugen, wallpaper-adaptive).
 -- Layout/look and keybinds mirror ~/.config/i3/config as closely as the
 -- compositor allows; differences are noted inline.
 
@@ -62,7 +62,7 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 -------------------
 ---- AUTOSTART ----
 -------------------
--- Runs the startup script (theme + hyprpaper + waybar + mako + polkit agent).
+-- Runs the startup script (theme + hyprpaper + waybar + dunst + polkit agent).
 hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/hypr/scripts/startup.sh")
 end)

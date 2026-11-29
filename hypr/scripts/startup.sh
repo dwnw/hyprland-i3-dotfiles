@@ -6,21 +6,10 @@ set -u
 dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1 || true
 systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE >/dev/null 2>&1 || true
 
-# Regenerate the wallpaper palette and all generated theme files.
-"$HOME/.config/i3/scripts/theme.py" --quiet >/dev/null 2>&1 || true
+# Wallpaper + palette (matugen); --no-reload because nothing is running yet.
+"$HOME/.config/hypr/scripts/apply-theme.sh" --current --no-reload >/dev/null 2>&1 || true
 
 mkdir -p "$HOME/Pictures"
-
-# Wallpaper daemon: reads ~/.config/hypr/hyprpaper.conf.
-if ! pgrep -x hyprpaper >/dev/null 2>&1; then
-    hyprpaper >/dev/null 2>&1 &
-fi
-sleep 0.2
-img=$(sed -n 's/^wallpaper = .*, //p' "$HOME/.config/hypr/hyprpaper.conf" 2>/dev/null | head -n1)
-if [ -n "${img:-}" ] && [ -f "$img" ]; then
-    hyprctl hyprpaper preload "$img" >/dev/null 2>&1 || true
-    hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1 || true
-fi
 
 # Status bar.
 if ! pgrep -x waybar >/dev/null 2>&1; then
@@ -28,8 +17,8 @@ if ! pgrep -x waybar >/dev/null 2>&1; then
 fi
 
 # Notification daemon.
-if ! pgrep -x mako >/dev/null 2>&1; then
-    mako >/dev/null 2>&1 &
+if ! pgrep -x dunst >/dev/null 2>&1; then
+    dunst >/dev/null 2>&1 &
 fi
 
 # Authentication agent.
