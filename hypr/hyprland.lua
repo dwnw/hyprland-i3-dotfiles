@@ -399,25 +399,8 @@ hl.bind(mainMod .. " + SHIFT + T",         hl.dsp.exec_cmd("~/.config/i3/scripts
 ---- SUBMAPS (i3 modes) ----
 ----------------------------
 
--- Resize mode: i3 $mod+r, vim keys move/grow by 10px, arrows by 1px.
-hl.define_submap("resize", function()
-    hl.bind("J", hl.dsp.window.resize({ x = -10, y = 0, relative = true }), { repeating = true })
-    hl.bind("semicolon", hl.dsp.window.resize({ x = 10, y = 0, relative = true }), { repeating = true })
-    hl.bind("K", hl.dsp.window.resize({ x = 0, y = 10, relative = true }), { repeating = true })
-    hl.bind("L", hl.dsp.window.resize({ x = 0, y = -10, relative = true }), { repeating = true })
-
-    hl.bind("left",  hl.dsp.window.resize({ x = -1, y = 0, relative = true }), { repeating = true })
-    hl.bind("right", hl.dsp.window.resize({ x = 1, y = 0, relative = true }), { repeating = true })
-    hl.bind("down",  hl.dsp.window.resize({ x = 0, y = 1, relative = true }), { repeating = true })
-    hl.bind("up",    hl.dsp.window.resize({ x = 0, y = -1, relative = true }), { repeating = true })
-
-    hl.bind("Return", hl.dsp.submap("reset"))
-    hl.bind("Escape", hl.dsp.submap("reset"))
-end)
-hl.bind(mainMod .. " + R", hl.dsp.submap("resize"))
-
 -- System menu: i3 $mod+0 mode "$mode_system".
-hl.define_submap("system", function()
+hl.define_submap("System: k l u h r s", function()
     hl.bind("K", hl.dsp.exec_cmd("~/.config/hypr/scripts/session.sh lock"))
     hl.bind("L", hl.dsp.exec_cmd("~/.config/hypr/scripts/session.sh logout"))
     hl.bind("U", hl.dsp.exec_cmd("~/.config/hypr/scripts/session.sh suspend"))
@@ -428,7 +411,7 @@ hl.define_submap("system", function()
     hl.bind("Return", hl.dsp.submap("reset"))
     hl.bind("Escape", hl.dsp.submap("reset"))
 end)
-hl.bind(mainMod .. " + 0", hl.dsp.submap("system"))
+hl.bind(mainMod .. " + 0", hl.dsp.submap("System: k l u h r s"))
 
 -- Gaps mode: i3 $mod+Shift+g, (o) outer / (i) inner, +/-/0.
 -- Hyprland gaps are global, so i3's "current vs all" distinction is gone.

@@ -2,23 +2,23 @@
 vim.opt.termguicolors = true
 
 local c = {
-    bg = "#2f2921",
-    bg_alt = "#241f17",
-    bg_hi = "#3a342b",
-    bg_low = "#17130b",
-    fg = "#ece1d4",
-    fg_dim = "#d2c5b4",
-    accent = "#f0bf6d",
-    accent2 = "#b5cea4",
-    secondary = "#dbc3a1",
-    on_accent = "#432c00",
-    selection = "#604100",
-    on_selection = "#ffdeac",
+    bg = "#322827",
+    bg_alt = "#271d1d",
+    bg_hi = "#3d3232",
+    bg_low = "#1a1111",
+    fg = "#f0dede",
+    fg_dim = "#d7c1c1",
+    accent = "#ffb3b3",
+    accent2 = "#e5c18d",
+    secondary = "#e6bdbc",
+    on_accent = "#561d20",
+    selection = "#733335",
+    on_selection = "#ffdad9",
     error = "#ffb4ab",
     on_error = "#690005",
-    outline = "#9b8f80",
-    outline_variant = "#4e4539",
-    inverse = "#7c580d",
+    outline = "#a08c8c",
+    outline_variant = "#524343",
+    inverse = "#8f4a4b",
 }
 
 local function hl(group, opts)

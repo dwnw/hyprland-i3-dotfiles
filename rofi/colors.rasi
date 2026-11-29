@@ -3,10 +3,10 @@
  **/
 
 * {
-    background:     #17130bFF;
-    background-alt: #241f17FF;
-    foreground:     #ece1d4FF;
-    selected:       #f0bf6dFF;
-    active:         #604100FF;
+    background:     #1a1111FF;
+    background-alt: #271d1dFF;
+    foreground:     #f0dedeFF;
+    selected:       #ffb3b3FF;
+    active:         #733335FF;
     urgent:         #ffb4abFF;
 }

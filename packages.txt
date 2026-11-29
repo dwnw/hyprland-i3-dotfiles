@@ -46,3 +46,5 @@ libadwaita
 wireplumber
 pipewire-pulse
 xdg-desktop-portal-hyprland
+autotiling
+
