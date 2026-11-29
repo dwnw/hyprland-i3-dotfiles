@@ -3,90 +3,90 @@
     "awesome-fonts"
   ],
   "defaults": {
-    "fg": "#f0dede",
-    "bg": "#1a1111",
+    "fg": "#ece1d4",
+    "bg": "#17130b",
     "padding": "  ",
     "separator": "",
     "separator-block-width": 0,
     "default-separators": false
   },
   "warning": {
-    "fg": "#1a1111",
-    "bg": "#e6bdbc"
+    "fg": "#17130b",
+    "bg": "#dbc3a1"
   },
   "critical": {
     "fg": "#690005",
     "bg": "#ffb4ab"
   },
   "pipe": {
-    "fg": "#f0dede",
+    "fg": "#ece1d4",
     "padding": ""
   },
   "btstatus": {
-    "fg": "#f0dede",
+    "fg": "#ece1d4",
     "off": {
-      "fg": "#d7c1c1"
+      "fg": "#d2c5b4"
     },
     "on": {
-      "fg": "#ffb3b3"
+      "fg": "#f0bf6d"
     },
     "connected": {
-      "fg": "#e5c18d"
+      "fg": "#b5cea4"
     }
   },
   "volstatus": {
-    "fg": "#f0dede",
-    "bg": "#1a1111",
+    "fg": "#ece1d4",
+    "bg": "#17130b",
     "muted": {
-      "fg": "#561d20",
+      "fg": "#432c00",
       "bg": "#ffb4ab"
     }
   },
   "batstat": {
-    "fg": "#f0dede",
+    "fg": "#ece1d4",
     "charging": {
-      "fg": "#e5c18d"
+      "fg": "#b5cea4"
     }
   },
   "cpustat": {
-    "fg": "#ffb3b3",
+    "fg": "#f0bf6d",
     "padding": "",
     "prefix": "  \uf4bc ",
     "suffix": "  "
   },
   "memory": {
-    "fg": "#f0dede",
+    "fg": "#ece1d4",
     "prefix": ""
   },
   "disk": {
-    "fg": "#f0dede",
+    "fg": "#ece1d4",
     "padding": "",
     "prefix": "  \udb80\udeca ",
     "suffix": "  "
   },
   "pingstat": {
-    "fg": "#f0dede"
+    "fg": "#ece1d4"
   },
   "wifistat": {
-    "fg": "#ffb3b3",
+    "fg": "#f0bf6d",
     "down": {
-      "fg": "#d7c1c1"
+      "fg": "#d2c5b4"
     }
   },
   "netrate": {
     "padding": "",
     "rx": {
-      "fg": "#e5c18d",
+      "fg": "#b5cea4",
       "prefix": "  \uf063 "
     },
     "tx": {
-      "fg": "#e5c18d",
+      "fg": "#b5cea4",
       "prefix": "  \uf062 ",
       "suffix": "  "
     }
   },
   "date": {
-    "fg": "#e5c18d",
+    "fg": "#b5cea4",
     "prefix": "\uf017"
   }
 }

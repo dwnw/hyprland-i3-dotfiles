@@ -83,6 +83,7 @@ bindsym $mod+Shift+t exec --no-startup-id ~/.config/i3/scripts/retheme.sh
 exec_always --no-startup-id ~/.fehbg
 # Regenerate the palette from the current wallpaper (does not reload i3).
 exec_always --no-startup-id ~/.config/hypr/scripts/apply-theme.sh --current --no-reload
+exec_always --no-startup-id ~/.config/i3/scripts/picom.sh
 
 ####################################################################################################################
 
@@ -205,8 +206,11 @@ default_orientation horizontal
 # split in horizontal orientation
 bindsym $mod+h split h
 
+# toggle floating (Super+V, like the Hyprland binding)
+bindsym $mod+v exec --no-startup-id ~/.config/i3/scripts/float-toggle.py
+
 # split in vertical orientation
-bindsym $mod+v split v
+bindsym $mod+Shift+v split v
 
 # Enter fullscreen mode for the focused container
 # Super + F in arcolinux is execute thunar
@@ -269,8 +273,8 @@ exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 #################                          applications keyboard shortcuts                          #################
 #####################################################################################################################
 
-bindsym $mod+q exec --no-startup-id kitty;focus
-bindsym $mod+Return exec --no-startup-id kitty;focus
+bindsym $mod+q exec --no-startup-id kitty -o background_opacity=0.9;focus
+bindsym $mod+Return exec --no-startup-id kitty -o background_opacity=0.9;focus
 
 bindsym control+mod1+u exec --no-startup-id pavucontrol
 
@@ -383,7 +387,7 @@ mode "$mode_gaps_outer" {
 #################                          picom and wallpaper                                      #################
 #####################################################################################################################
 
-# i3 is the fallback session: no compositor, blur, shadows or imwheel here.
+# i3 runs picom for window fading; no blur or imwheel here.
 # The wallpaper is applied by wallpaper.sh (feh under X11, hyprpaper under
 # Hyprland) and apply-theme.sh keeps the palette in sync.
 
@@ -407,21 +411,22 @@ bar {
 
     # >>> wallpaper-theme-bar >>>
     colors {
-        separator  #1a1111
-        background #1a1111
-        statusline #f0dede
+        separator  #17130b
+        background #17130b
+        statusline #ece1d4
 
         #                   border    background text
-        focused_workspace  #ffb3b3   #ffb3b3   #561d20
-        active_workspace   #271d1d   #271d1d   #e5c18d
-        inactive_workspace #1a1111   #1a1111   #d7c1c1
-        urgent_workspace   #1a1111   #1a1111   #ffb4ab
-        binding_mode       #1a1111   #ffb3b3   #561d20
+        focused_workspace  #f0bf6d   #f0bf6d   #432c00
+        active_workspace   #241f17   #241f17   #b5cea4
+        inactive_workspace #17130b   #17130b   #d2c5b4
+        urgent_workspace   #17130b   #17130b   #ffb4ab
+        binding_mode       #17130b   #f0bf6d   #432c00
     }
     # <<< wallpaper-theme-bar <<<
 }
 
 bar {
+    height 30
     position bottom
     # Workspace buttons with application icons, drawn by our workspace_command.
     workspace_buttons yes
@@ -432,16 +437,16 @@ bar {
     font pango:OperatorMono Nerd Font 12
     # >>> wallpaper-theme-bar >>>
     colors {
-        separator  #1a1111
-        background #1a1111
-        statusline #f0dede
+        separator  #17130b
+        background #17130b
+        statusline #ece1d4
 
         #                   border    background text
-        focused_workspace  #ffb3b3   #ffb3b3   #561d20
-        active_workspace   #271d1d   #271d1d   #e5c18d
-        inactive_workspace #1a1111   #1a1111   #d7c1c1
-        urgent_workspace   #1a1111   #1a1111   #ffb4ab
-        binding_mode       #1a1111   #ffb3b3   #561d20
+        focused_workspace  #f0bf6d   #f0bf6d   #432c00
+        active_workspace   #241f17   #241f17   #b5cea4
+        inactive_workspace #17130b   #17130b   #d2c5b4
+        urgent_workspace   #17130b   #17130b   #ffb4ab
+        binding_mode       #17130b   #f0bf6d   #432c00
     }
     # <<< wallpaper-theme-bar <<<
 }

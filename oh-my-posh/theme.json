@@ -13,16 +13,16 @@
           "style": "diamond",
           "leading_diamond": "",
           "trailing_diamond": "",
-          "foreground": "#561d20",
-          "background": "#ffb3b3",
+          "foreground": "#432c00",
+          "background": "#f0bf6d",
           "template": " {{ .UserName }}@{{ .HostName }} "
         },
         {
           "type": "path",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#f0dede",
-          "background": "#271d1d",
+          "foreground": "#ece1d4",
+          "background": "#241f17",
           "template": " {{ .Path }} ",
           "properties": {
             "style": "folder",
@@ -34,8 +34,8 @@
           "type": "git",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#f0dede",
-          "background": "#733335",
+          "foreground": "#ece1d4",
+          "background": "#604100",
           "template": "{{ if .HEAD }} {{ .HEAD }}{{ if gt .Ahead 0 }} {{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} {{ .Behind }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} {{ end }}",
           "properties": {
             "branch_max_length": 32,
@@ -48,8 +48,8 @@
           "type": "node",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#561d20",
-          "background": "#e5c18d",
+          "foreground": "#432c00",
+          "background": "#b5cea4",
           "template": "{{ if .Full }}  {{ .Full }} {{ end }}",
           "properties": {
             "fetch_version": true
@@ -59,8 +59,8 @@
           "type": "python",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#561d20",
-          "background": "#e6bdbc",
+          "foreground": "#432c00",
+          "background": "#dbc3a1",
           "template": "{{ if .Venv }}  {{ .Venv }} {{ end }}",
           "properties": {
             "display_mode": "environment",
@@ -71,8 +71,8 @@
           "type": "go",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#561d20",
-          "background": "#ffb3b3",
+          "foreground": "#432c00",
+          "background": "#f0bf6d",
           "template": "{{ if .Full }}  {{ .Full }} {{ end }}",
           "properties": {
             "fetch_version": true
@@ -82,8 +82,8 @@
           "type": "executiontime",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#f0dede",
-          "background": "#322827",
+          "foreground": "#ece1d4",
+          "background": "#2f2921",
           "template": "{{ if .FormattedMs }}  {{ .FormattedMs }} {{ end }}",
           "properties": {
             "threshold": 500
@@ -93,10 +93,10 @@
           "type": "status",
           "style": "powerline",
           "powerline_symbol": "",
-          "foreground": "#561d20",
-          "background": "#e5c18d",
+          "foreground": "#432c00",
+          "background": "#b5cea4",
           "background_templates": [
-            "{{ if gt .Code 0 }}#ffb4ab{{ else }}#e5c18d{{ end }}"
+            "{{ if gt .Code 0 }}#ffb4ab{{ else }}#b5cea4{{ end }}"
           ],
           "template": "{{ if gt .Code 0 }} {{ .Code }}{{ else }}{{ end }}",
           "properties": {

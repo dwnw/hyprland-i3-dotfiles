@@ -6,6 +6,7 @@ hyprpaper
 hyprlock
 hyprpolkitagent
 matugen
+picom
 waybar
 rofi
 dunst
